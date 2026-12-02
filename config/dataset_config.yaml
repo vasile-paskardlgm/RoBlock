@@ -1,0 +1,66 @@
+# Criteo dataset
+criteo_x1_7b681156:
+    data_format: csv # original: csv
+    data_root: ./data/datasets/Criteo_x1/
+    feature_cols:
+    -   active: true
+        dtype: float
+        name: [I1, I2, I3, I4, I5, I6, I7, I8, I9, I10, I11, I12, I13]
+        type: numeric
+    -   active: true
+        dtype: float
+        name: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16,
+            C17, C18, C19, C20, C21, C22, C23, C24, C25, C26]
+        type: categorical
+    label_col: {dtype: float, name: label}
+    min_categr_count: 1
+    rebuild_dataset: true # original: true
+    test_data: ./data/datasets/Criteo_x1/test.csv # original: test.csv
+    train_data: ./data/datasets/Criteo_x1/train.csv # original: train.csv
+    valid_data: ./data/datasets/Criteo_x1/valid.csv # original: valid.csv
+
+# Avazu dataset
+avazu_x4_3bbbc4c9:
+    data_format: csv # original: csv
+    data_root: ./data/datasets/Avazu_x4/
+    feature_cols:
+    - {active: false, dtype: str, name: id, type: categorical}
+    - {active: true, dtype: str, name: hour, preprocess: convert_hour, type: categorical}
+    -   active: true
+        dtype: str
+        name: [C1, banner_pos, site_id, site_domain, site_category, app_id, app_domain,
+            app_category, device_id, device_ip, device_model, device_type, device_conn_type,
+            C14, C15, C16, C17, C18, C19, C20, C21]
+        type: categorical
+    - {active: true, dtype: str, name: weekday, preprocess: convert_weekday, type: categorical}
+    - {active: true, dtype: str, name: weekend, preprocess: convert_weekend, type: categorical}
+    label_col: {dtype: float, name: click}
+    min_categr_count: 2
+    rebuild_dataset: true # original: true
+    test_data: ./data/datasets/Avazu_x4/test.csv # original: test.csv
+    train_data: ./data/datasets/Avazu_x4/train.csv # original: train.csv
+    valid_data: ./data/datasets/Avazu_x4/valid.csv # original: valid.csv
+
+# TaobaoAd dataset (Sequential CTR, FuxiCTR TaobaoAd_x1; features/min_categr_count follow the official BARS config, processed id taobaoad_x1_2753db8a)
+# NOTE: the official protocol uses test.csv for BOTH valid and test (identical files).  Kept as is for comparability with BARS; see README.
+taobaoad_x1_2753db8a:
+    data_format: parquet
+    data_root: ./data/datasets/TaobaoAd_x1/
+    feature_cols:
+    - {active: true, dtype: int, name: group_id, preprocess: copy_from(userid), remap: false, type: meta}
+    -   active: true
+        dtype: str
+        name: [userid, cms_segid, cms_group_id, final_gender_code, age_level, pvalue_level,
+            shopping_level, occupation, new_user_class_level, adgroup_id, cate_id, campaign_id,
+            customer, brand, pid, btag]
+        type: categorical
+    - {active: true, dtype: float, name: price, type: numeric}
+    - {active: true, dtype: str, max_len: 50, name: cate_his, padding: pre, share_embedding: cate_id, splitter: ^, type: sequence}
+    - {active: true, dtype: str, max_len: 50, name: brand_his, padding: pre, share_embedding: brand, splitter: ^, type: sequence}
+    - {active: true, dtype: str, max_len: 50, name: btag_his, padding: pre, share_embedding: btag, splitter: ^, type: sequence}
+    label_col: {dtype: float, name: clk}
+    min_categr_count: 10
+    rebuild_dataset: true # original: true
+    test_data: ./data/datasets/TaobaoAd_x1/taobaoad_x1_2753db8a/test.parquet
+    train_data: ./data/datasets/TaobaoAd_x1/taobaoad_x1_2753db8a/train.parquet
+    valid_data: ./data/datasets/TaobaoAd_x1/taobaoad_x1_2753db8a/valid.parquet

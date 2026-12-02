@@ -1,0 +1,38 @@
+# Generated Python and environment files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env_*/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Local datasets, weights, and run outputs; retain only the data guide.
+/data/*
+!/data/README.md
+save_data/
+checkpoints/
+logs/
+*_roblock.csv
+*.log
+*.model
+*.pt
+*.pth
+*.pkl
+*.npz
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.partial
+
+# Local credentials and editor/project metadata
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.codebuddy/
+.idea/
+.vscode/

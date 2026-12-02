@@ -1,0 +1,68 @@
+# --------------------------------------------------------------------------------------------------------------
+# Shared training settings and RoBlock architecture
+# --------------------------------------------------------------------------------------------------------------
+Base:
+    model: RoBlock
+    task: binary_classification
+    loss: binary_crossentropy
+    metrics: [AUC, logloss]
+    monitor: AUC
+    monitor_mode: max
+    optimizer: adam
+    learning_rate: 0.001
+    batch_size: 1024
+    epochs: 20
+    early_stop_patience: 2
+    reduce_lr_on_plateau: true
+    save_best_only: true
+    seed: 2019
+    shuffle: true
+    num_workers: 0
+    streaming: false
+    pickle_feature_encoder: true
+    verbose: 1
+    clip_grad: 10.0
+    embedding_regularizer: 0
+    net_regularizer: 0
+
+    # Base embedding width, block width, depth, and component count
+    embedding_dim: 8
+    block_dim: 16
+    num_blocks: 2
+    num_components: 2
+    interaction_types: [FM, CIN, DNN, DCN]
+    hsic_weight: 0.001
+
+    # Embedding collapse mitigation
+    use_spectrum_rebalancing: true
+    use_hsic: true
+    spectrum_power_iterations: 3
+    spectrum_num_vectors: 3
+
+    # Projection, routing, and prediction capacity
+    projection_hidden_dim: 128
+    router_hidden_dim: 64
+    head_hidden_dims: [128, 64]
+
+    # Heterogeneous interaction expert capacity
+    fm_rank: 16
+    fm_num_layers: 2
+    fm_hidden_dim: 64
+    cin_hidden_dims: [32, 32]
+    dnn_hidden_dims: [128, 128]
+    cross_num_layers: 2
+
+# --------------------------------------------------------------------------------------------------------------
+# Dataset-specific running configurations
+# --------------------------------------------------------------------------------------------------------------
+RoBlock_criteo_x1: &default_criteo
+    dataset_id: criteo_x1_7b681156
+    model_root: ./data/models/Criteo_x1/
+
+RoBlock_avazu_x4: &default_avazu
+    dataset_id: avazu_x4_3bbbc4c9
+    model_root: ./data/models/Avazu_x4/
+
+RoBlock_taobaoad_x1: &default_taobaoad
+    dataset_id: taobaoad_x1_2753db8a
+    model_root: ./data/models/TaobaoAd_x1/
