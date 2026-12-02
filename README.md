@@ -174,9 +174,9 @@ Edit `Base` to change shared settings, or override settings in a dataset-specifi
 
 The training objective is
 
-\[
+$
 \mathcal{L} = \mathcal{L}_{\mathrm{BCE}} + \mathcal{L}_{\mathrm{reg}} + \lambda_{\mathrm{HSIC}} \sum_{l=1}^{L} \operatorname{mean}_{b}\bigl[\mathrm{HSIC}_{l,b}\bigr],
-\]
+$
 
 where \(\lambda_{\mathrm{HSIC}}\) is `hsic_weight`. The implementation uses linear-kernel cross-covariance between component embeddings, centered over fields within each example and averaged over component pairs. One component or one field yields zero HSIC. Prediction uses the mean representation of all stacked blocks.
 
